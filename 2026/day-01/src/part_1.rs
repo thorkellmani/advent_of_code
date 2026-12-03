@@ -1,7 +1,5 @@
 use std::collections::HashMap;
-use std::fs::File;
-use std::io::{self, BufRead};
-use std::path::Path;
+use utils::read_lines;
 
 fn main() {
     println!("Starting Advent of Code Day 1 Puzzle 01");
@@ -28,14 +26,6 @@ fn main() {
 
         println!("Total value {total}");
     }
-}
-
-fn read_lines<P>(filename: P) -> io::Result<io::Lines<io::BufReader<File>>>
-where
-    P: AsRef<Path>,
-{
-    let file = File::open(filename)?;
-    Ok(io::BufReader::new(file).lines())
 }
 
 //contraptions, gizmos and apparatuses
